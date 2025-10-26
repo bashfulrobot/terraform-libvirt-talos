@@ -2,8 +2,8 @@ resource "helm_release" "cilium" {
   name       = "cilium"
   repository = "https://helm.cilium.io/"
   chart      = "cilium"
-  version    = "1.15.6"
-  namespace  = "kube-system"
+  version    = var.cilium_version
+  namespace  = var.cilium_namespace
 
   set {
     name  = "ipam.mode"
@@ -42,7 +42,7 @@ resource "helm_release" "cilium" {
 
   set {
     name  = "k8sServicePort"
-    value = "7445"
+    value = var.kubeprism_port
   }
 
   lifecycle {

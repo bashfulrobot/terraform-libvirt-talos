@@ -16,12 +16,6 @@ variable "kubernetes_version" {
   }
 }
 
-variable "cilium_cni" {
-  description = "Enable Cilium"
-  type        = bool
-  default     = false
-}
-
 variable "kvm_subnet" {
   description = "The subnet for the KVM network"
   type        = string
@@ -34,8 +28,14 @@ variable "kvm_cidr" {
   default     = 24
 }
 
-variable "kubePrism_port" {
+variable "kubeprism_port" {
   description = "The port for kubePrism"
   type        = number
   default     = 7445
+}
+
+variable "cilium_namespace" {
+  description = "Kubernetes namespace to install Cilium into"
+  type        = string
+  default     = "kube-system"
 }

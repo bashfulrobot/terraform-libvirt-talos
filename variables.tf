@@ -179,22 +179,35 @@ variable "talos_factory_hash" {
 # ---------- Cilium Variables ----------
 
 variable "cilium_version" {
-  type    = string
-  default = "1.9.1"
+  description = "Version of Cilium to install"
+  type        = string
+  default     = "1.16.5"
   validation {
     condition     = can(regex("^\\d+(\\.\\d+)+", var.cilium_version))
     error_message = "Must be a version number."
   }
 }
 
-variable "cilium_cni" {
-  description = "Enable Cilium cni only"
+variable "install_cilium" {
+  description = "Install Cilium CNI via Helm (also prepares Talos config)"
   type        = bool
   default     = false
 }
 
-variable "cilium_cni_prep_only" {
-  description = "Deploy talos with required machine config for Cilium requirements, but does not install Cilium Itself"
+variable "cilium_prep_only" {
+  description = "Only prepare Talos config for Cilium without installing (for manual Cilium installation)"
   type        = bool
   default     = false
+}
+
+variable "kubeprism_port" {
+  description = "Port for Talos kubePrism (used by Cilium)"
+  type        = number
+  default     = 7445
+}
+
+variable "cilium_namespace" {
+  description = "Kubernetes namespace to install Cilium into"
+  type        = string
+  default     = "kube-system"
 }

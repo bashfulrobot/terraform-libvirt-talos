@@ -1,16 +1,16 @@
 locals {
   controller_nodes = [
     for i in range(var.cp_count) : {
-      name      = "${var.cluster_name}-${var.cp_suffix}${i}"
+      name      = "${var.cluster_name}-${var.cp_suffix}${format("%02d", i + 1)}"
       address   = cidrhost("${var.kvm_subnet}.0/${var.kvm_cidr}", var.cp_first_ip + i)
-      disk_name = "${var.cluster_name}-${var.cp_suffix}${i}-disk"
+      disk_name = "${var.cluster_name}-${var.cp_suffix}${format("%02d", i + 1)}-disk"
     }
   ]
   worker_nodes = [
     for i in range(var.wk_count) : {
-      name      = "${var.cluster_name}-${var.wk_suffix}${i}"
+      name      = "${var.cluster_name}-${var.wk_suffix}${format("%02d", i + 1)}"
       address   = cidrhost("${var.kvm_subnet}.0/${var.kvm_cidr}", var.wk_first_ip + i)
-      disk_name = "${var.cluster_name}-${var.wk_suffix}${i}-disk"
+      disk_name = "${var.cluster_name}-${var.wk_suffix}${format("%02d", i + 1)}-disk"
     }
   ]
   worker_nodes_map     = { for node in local.worker_nodes : node.name => node }
@@ -34,10 +34,10 @@ locals {
       #install = {}
       features = {
         # NB if you use a non-default CNI, you must configure it to use the
-        #    https://localhost:7445 kube-apiserver endpoint.
+        #    https://localhost:${var.kubeprism_port} kube-apiserver endpoint.
         kubePrism = {
           enabled = true
-          port    = 7445
+          port    = var.kubeprism_port
         }
         hostDNS = {
           enabled              = true
